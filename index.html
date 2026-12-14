@@ -1,407 +1,626 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta name="mailru-domain" content="AXOv84zw41VgAPi0" />
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BactToThisWorld // ERROR</title>
-<meta name="description" content="BactToThisWorld — психологический хоррор. Система сообщает, что всё в порядке. Не верьте ей.">
-<style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;background:#050505;color:#b8b8b8;
-  font:14px/1.55 "Courier New",monospace;
-  overflow-x:hidden;
-  cursor:crosshair;
-}
-body:before{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:99;
-  background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0,rgba(255,255,255,.025) 1px,transparent 1px,transparent 4px);
-  mix-blend-mode:screen;
-}
-body:after{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:98;
-  background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.75) 100%);
-}
-a{color:inherit;text-decoration:none}
-.wrap{width:min(1100px,calc(100% - 36px));margin:auto}
-header{
-  position:fixed;top:0;left:0;right:0;z-index:20;
-  border-bottom:1px dashed #292929;
-  background:#050505ee;
-}
-nav{height:58px;display:flex;align-items:center;justify-content:space-between}
-.logo{
-  color:#d0d0d0;font-weight:bold;letter-spacing:1px;
-  text-shadow:2px 0 #66252a,-1px 0 #344a59;
-}
-.logo .bad{color:#6f252a}
-nav div{display:flex;gap:22px;font-size:12px;color:#707070}
-nav a:hover{color:#ddd;text-decoration:line-through}
-.status{font-size:10px;color:#59645b}
-.status i{
-  display:inline-block;width:6px;height:6px;background:#5b6f5b;
-  border-radius:50%;margin-right:6px;animation:blink 1.4s infinite
-}
-.hero{
-  min-height:100vh;position:relative;display:flex;align-items:center;
-  background:
-    linear-gradient(90deg,transparent 49.8%,#191919 50%,transparent 50.2%),
-    linear-gradient(#090909,#030303);
-}
-.hero .wrap{padding-top:80px}
-.warning{
-  display:inline-block;border:1px solid #4c2528;padding:5px 9px;
-  color:#88464a;font-size:10px;transform:rotate(-.7deg)
-}
-h1{
-  margin:28px 0 0;
-  font-size:clamp(52px,9vw,112px);
-  line-height:.8;letter-spacing:-7px;
-  color:#c7c7c7;
-  position:relative;
-  animation:distort 5s infinite;
-}
-h1:before,h1:after{
-  content:"BactToThisWorld";position:absolute;left:2px;top:0;
-  opacity:.35;clip-path:inset(45% 0 45% 0)
-}
-h1:before{color:#8b3035;transform:translateX(-3px)}
-h1:after{color:#415a6c;transform:translateX(3px)}
-.subtitle{max-width:650px;color:#777;font-size:16px;margin:30px 0}
-.terminal{
-  max-width:720px;border:1px solid #242424;background:#070707;
-  padding:18px;color:#696969;box-shadow:8px 8px 0 #0c0c0c;
-}
-.terminal .red{color:#874047}.terminal .green{color:#667b68}.terminal .white{color:#aaa}
-.buttons{display:flex;gap:10px;margin-top:25px;flex-wrap:wrap}
-.btn{
-  padding:10px 15px;border:1px solid #303030;background:#0b0b0b;
-  color:#999;font-family:inherit;font-size:12px
-}
-.btn:hover{background:#151515;color:#ddd;border-color:#555}
-.btn.danger{color:#a15b5f;border-color:#542a2d}
-.small{margin-top:18px;font-size:10px;color:#404040}
-.corner{
-  position:absolute;right:7%;bottom:12%;color:#303030;
-  font-size:10px;transform:rotate(3deg)
-}
-section{padding:100px 0;border-top:1px dashed #202020;position:relative}
-.eyebrow{font-size:10px;color:#5e6e78;letter-spacing:2px}
-h2{
-  font-size:clamp(32px,5vw,58px);line-height:.95;
-  letter-spacing:-3px;margin:12px 0 22px;color:#c2c2c2
-}
-.lead{max-width:760px;color:#777;font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px}
-.card{
-  min-height:190px;border:1px solid #242424;padding:22px;
-  background:#080808;position:relative
-}
-.card:nth-child(2){transform:translateY(9px) rotate(.2deg)}
-.card:nth-child(5){transform:translateY(-7px)}
-.num{color:#4e5960;font-size:10px}
-.card h3{font-size:16px;color:#a9a9a9;margin:20px 0 8px}
-.card p{color:#686868;margin:0}
-.card:after{
-  content:"";position:absolute;right:8px;top:8px;width:5px;height:5px;
-  background:#343434
-}
-.story{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
-.story p{color:#777}
-.quote{
-  border-left:1px solid #71373b;background:#0a0909;padding:18px;
-  color:#999;margin-top:25px;transform:rotate(-.3deg)
-}
-.broken{
-  height:430px;border:1px solid #252525;position:relative;overflow:hidden;
-  background:#090909;
-}
-.broken:before{
-  content:"";position:absolute;left:8%;right:8%;top:25%;height:1px;
-  background:#383838;box-shadow:0 70px #242424,0 140px #1d1d1d,0 210px #292929
-}
-.broken:after{
-  content:"404 / REALITY_NOT_FOUND";
-  position:absolute;top:48%;left:15%;color:#3b3b3b;font-size:12px;
-  transform:rotate(-5deg)
-}
-.errorbox{
-  position:absolute;left:18%;top:16%;border:1px solid #472528;
-  background:#0d0809;padding:10px;color:#713a3e;font-size:10px;
-  transform:rotate(2deg)
-}
-.features{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:35px}
-.feature{border:1px dashed #252525;padding:22px;background:#070707}
-.feature strong{color:#aaa;font-size:15px}
-.feature p{color:#686868;margin:8px 0 0}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BactToThisWorld // ERROR</title>
+  <style>
+    :root {
+      --bg: #070908;
+      --bg-panel: #0d110f;
+      --border: #1d2b24;
+      --text: #c8d6ce;
+      --text-dim: #6e8076;
+      --green: #38e57d;
+      --red: #ff3b3b;
+      --amber: #f5a623;
+      --font-mono: 'Courier New', Courier, monospace;
+    }
 
-/* КАРУСЕЛЬ СКРИНШОТОВ */
-.carousel{
-  margin-top:35px;
-  border:1px solid #242424;
-  background:#080808;
-  box-shadow:8px 8px 0 #0c0c0c;
-}
-.carousel-top{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:10px 16px;border-bottom:1px dashed #242424;
-  font-size:11px;color:#5e6e78;letter-spacing:1px;
-}
-.carousel-counter{color:#a15b5f}
-.carousel-viewport{
-  position:relative;overflow:hidden;width:100%;
-  aspect-ratio:16/9;background:#050505;
-}
-.carousel-track{
-  display:flex;height:100%;
-  transition:transform .35s cubic-bezier(.22,1,.36,1);
-}
-.carousel-slide{
-  min-width:100%;height:100%;position:relative;
-}
-.carousel-slide img{
-  width:100%;height:100%;object-fit:cover;display:block;
-  filter:contrast(1.04) brightness(.95);
-}
-.carousel-slide:after{
-  content:"SIGNAL RECOVERED // CAM_FEED";
-  position:absolute;left:14px;bottom:12px;
-  background:#050505cc;border:1px solid #262626;
-  padding:3px 8px;color:#686868;font-size:9px;letter-spacing:2px;
-  pointer-events:none;
-}
-.carousel-btn{
-  position:absolute;top:50%;transform:translateY(-50%);z-index:2;
-  background:#080808dd;border:1px solid #303030;color:#999;
-  padding:12px 16px;font-family:inherit;font-size:14px;
-  cursor:crosshair;transition:all .15s;
-}
-.carousel-btn:hover{
-  border-color:#542a2d;color:#a15b5f;background:#120b0c;
-}
-.carousel-btn.prev{left:12px}
-.carousel-btn.next{right:12px}
-.carousel-bottom{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:10px 16px;border-top:1px dashed #242424;
-  flex-wrap:wrap;gap:10px;
-}
-.carousel-dots{display:flex;gap:6px;flex-wrap:wrap}
-.carousel-dot{
-  width:24px;height:5px;background:#1c1c1c;border:1px solid #2b2b2b;
-  padding:0;cursor:crosshair;transition:all .15s;
-}
-.carousel-dot.active{background:#8b3035;border-color:#a15b5f}
-.carousel-hint{font-size:10px;color:#484848}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-.devline{
-  max-width:700px;margin-top:30px;border:1px solid #242424;padding:18px;
-  color:#666
-}
-.bar{height:7px;border:1px solid #262626;margin-top:13px;background:#090909}
-.bar span{display:block;width:43%;height:100%;background:#58666d;position:relative}
-.bar span:after{content:"";position:absolute;right:-1px;top:-3px;width:3px;height:11px;background:#8b3c41}
-.cta{text-align:center;min-height:430px;display:flex;align-items:center}
-.cta h2{max-width:850px;margin:15px auto}
-.cta p{color:#686868;max-width:600px;margin:0 auto 25px}
-.footerline{color:#4d4d4d;font-size:10px}
-footer{border-top:1px dashed #202020;padding:25px 0 40px}
-.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-@keyframes blink{0%,48%{opacity:1}49%,100%{opacity:.15}}
-@keyframes distort{
-  0%,92%,100%{transform:translate(0)}
-  93%{transform:translate(-2px,1px)}
-  94%{transform:translate(3px,0)}
-  95%{transform:translate(-1px,-1px)}
-}
-@media(max-width:800px){
-  nav div{display:none}.status{font-size:9px}
-  .grid,.story,.features{grid-template-columns:1fr}
-  .carousel-btn{padding:8px 11px;font-size:12px}
-  h1{letter-spacing:-4px}
-}
-</style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-mono);
+      line-height: 1.6;
+      background-image: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.35) 50%);
+      background-size: 100% 4px;
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 9, 8, 0.94);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+      backdrop-filter: blur(4px);
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+    }
+
+    .brand {
+      color: var(--green);
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    nav a {
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--green);
+    }
+
+    .status-online {
+      color: var(--green);
+      font-size: 0.8rem;
+    }
+
+    .hero {
+      padding: 48px 0 60px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .warning {
+      display: inline-block;
+      color: var(--amber);
+      border: 1px solid rgba(245, 166, 35, 0.4);
+      background: rgba(245, 166, 35, 0.08);
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      color: #ffffff;
+      letter-spacing: -1px;
+      margin-bottom: 14px;
+      text-shadow: 2px 0 var(--red), -2px 0 var(--green);
+    }
+
+    .subtitle {
+      max-width: 680px;
+      color: var(--text);
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+    }
+
+    .terminal {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--green);
+      padding: 16px 20px;
+      font-size: 0.92rem;
+      margin-bottom: 28px;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.6);
+    }
+
+    .green { color: var(--green); }
+    .red { color: var(--red); }
+    .white { color: #ffffff; }
+
+    .cta-panel {
+      background: rgba(56, 229, 125, 0.04);
+      border: 1px solid var(--border);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .cta-label {
+      font-size: 0.78rem;
+      color: var(--green);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 24px;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: bold;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--bg-panel);
+    }
+
+    .btn:hover {
+      border-color: var(--green);
+      color: #ffffff;
+    }
+
+    .btn.download-primary {
+      background: var(--green);
+      color: #040705;
+      border-color: var(--green);
+      box-shadow: 0 0 20px rgba(56, 229, 125, 0.35);
+      font-size: 1rem;
+      padding: 16px 28px;
+    }
+
+    .btn.download-primary:hover {
+      background: #52ff96;
+      box-shadow: 0 0 28px rgba(56, 229, 125, 0.6);
+      transform: translateY(-1px);
+    }
+
+    .btn.danger {
+      border-color: rgba(255, 59, 59, 0.6);
+      color: var(--red);
+    }
+
+    .btn.danger:hover {
+      background: rgba(255, 59, 59, 0.15);
+      border-color: var(--red);
+      color: #ffffff;
+    }
+
+    .session-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+    }
+
+    section {
+      padding: 60px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tag {
+      font-size: 0.8rem;
+      color: var(--green);
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    h2 {
+      font-size: 1.75rem;
+      color: #ffffff;
+      margin-bottom: 24px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .story p {
+      margin-bottom: 16px;
+    }
+
+    .error-box {
+      margin-top: 20px;
+      padding: 14px;
+      border: 1px solid rgba(255, 59, 59, 0.4);
+      background: rgba(255, 59, 59, 0.06);
+      color: var(--red);
+      font-size: 0.88rem;
+    }
+
+    .sys-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      padding: 20px;
+      font-size: 0.88rem;
+    }
+
+    .sys-card div {
+      margin-bottom: 8px;
+    }
+
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .cards-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      padding: 20px;
+    }
+
+    .card .code {
+      color: var(--red);
+      font-size: 0.8rem;
+      margin-bottom: 6px;
+    }
+
+    .card h3 {
+      color: #ffffff;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--text-dim);
+      font-size: 0.92rem;
+    }
+
+    .carousel-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      padding: 18px;
+    }
+
+    .carousel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+      color: var(--text-dim);
+    }
+
+    .carousel-stage {
+      position: relative;
+      background: #030404;
+      border: 1px solid var(--border);
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .carousel-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .carousel-stage img.active {
+      display: block;
+    }
+
+    .carousel-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+    }
+
+    .nav-btn {
+      background: var(--bg);
+      color: var(--green);
+      border: 1px solid var(--border);
+      padding: 8px 18px;
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--green);
+      background: rgba(56, 229, 125, 0.1);
+    }
+
+    footer {
+      padding: 40px 0;
+      font-size: 0.82rem;
+      color: var(--text-dim);
+    }
+
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .buttons {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
 </head>
 <body>
-<header>
-<div class="wrap"><nav>
-<a class="logo" href="#top">B2TW<span class="bad">.ONLINE</span> // <span id="clock">00:00:00</span></a>
-<div>
-<a href="#game">[ИГРА]</a>
-<a href="#features">[ОШИБКИ]</a>
-<a href="#story">[ИСТОРИЯ]</a>
-<a href="#media">[ФАЙЛЫ]</a>
-</div>
-<div class="status"><i></i>SYSTEM ONLINE</div>
-</nav></div>
-</header>
 
-<main id="top">
-<section class="hero">
-<div class="wrap">
-<div class="warning">WARNING // НЕ ДОВЕРЯЙТЕ ЭТОМУ САЙТУ</div>
-<h1>BactToThisWorld</h1>
-<p class="subtitle">Линейный психологический хоррор от первого лица. Вы пришли на работу. По крайней мере, так система утверждает.</p>
-<div class="terminal">
-<span class="green">C:\B2TW&gt;</span> run_game.exe<br>
-<span class="white">Loading environment...</span> <span class="green">OK</span><br>
-<span class="white">Loading employees...</span> <span class="red">ERROR</span><br>
-<span class="white">Loading memory...</span> <span class="red">ACCESS DENIED</span><br>
-<span class="white">Loading reality...</span> <span class="red">NOT FOUND</span><br>
-<span class="green">C:\B2TW&gt;</span> <span class="white">_</span>
-</div>
-<div class="buttons">
-<a class="btn danger" href="#game">ОТКРЫТЬ ФАЙЛ</a>
-<a class="btn" href="#media">ПОСМОТРЕТЬ СКРИНШОТЫ</a>
-</div>
-<div class="small">file://B2TW_ONLINE/index.html // session_id: UNKNOWN</div>
-</div>
-<div class="corner">DON'T LOOK BEHIND YOU</div>
-</section>
-
-<section id="game"><div class="wrap">
-<div class="eyebrow">FILE_001 / GAME.EXE</div>
-<h2>Сначала это просто работа.</h2>
-<p class="lead">BactToThisWorld — психологический хоррор, в котором обычная офисная рутина постепенно превращается в нечто, чему невозможно дать нормальное объяснение.</p>
-<div class="story">
-<div>
-<p>Вы играете за Анастасию — сотрудницу офиса МЧС. Новый день, новая должность, документы, компьютер, коллеги и обычные поручения.</p>
-<p>Сначала всё работает именно так, как должно. Затем появляются мелкие несоответствия. Люди знают то, чего знать не должны. Знакомые помещения становятся другими. Некоторые воспоминания начинают противоречить друг другу.</p>
-<p>И чем дальше вы пытаетесь разобраться, тем сильнее возникает вопрос: <b>а действительно ли проблема находится в этом здании?</b></p>
-<div class="quote">ERROR: невозможно определить, какая версия воспоминаний является исходной.</div>
-</div>
-<div class="broken"><div class="errorbox">SYSTEM MESSAGE<br>EMPLOYEE: ANASTASIA<br>STATUS: ACTIVE<br>LAST SEEN: UNKNOWN</div></div>
-</div>
-</div></section>
-
-<section id="features"><div class="wrap">
-<div class="eyebrow">CORRUPTED_DATA</div>
-<h2>Особенности, которые лучше не проверять.</h2>
-<div class="grid">
-<div class="card"><div class="num">ERR_01</div><h3>Психологический хоррор</h3><p>Страх появляется из сомнения. Игра постоянно заставляет задаваться вопросом, можно ли доверять увиденному.</p></div>
-<div class="card"><div class="num">ERR_02</div><h3>Интерактивное окружение</h3><p>Компьютеры, документы, двери, шкафы и обычные предметы становятся частью истории.</p></div>
-<div class="card"><div class="num">ERR_03</div><h3>Линейная история</h3><p>Все события связаны одной последовательной историей, которая постепенно раскрывает происходящее.</p></div>
-<div class="card"><div class="num">ERR_04</div><h3>Привычное место</h3><p>Офис выглядит знакомо. Именно поэтому любое изменение в нём становится заметным.</p></div>
-<div class="card"><div class="num">ERR_05</div><h3>Первое лицо</h3><p>Никакого безопасного взгляда со стороны. Вы находитесь внутри происходящего.</p></div>
-<div class="card"><div class="num">ERR_06</div><h3>Мир ломается</h3><p>Звуки, пространство, документы и персонажи постепенно перестают работать по привычным правилам.</p></div>
-</div>
-</div></section>
-
-<section id="story"><div class="wrap">
-<div class="eyebrow">MEMORY.DAT / DAMAGED</div>
-<h2>Один офис. Несколько версий реальности.</h2>
-<p class="lead">История начинается с самых обычных задач и постепенно превращает знакомое пространство в источник постоянного недоверия.</p>
-<div class="features">
-<div class="feature"><strong>[01] РАБОТА</strong><p>Работайте за компьютером, оформляйте документы, ищите папки и выполняйте поручения.</p></div>
-<div class="feature"><strong>[02] ЛЮДИ</strong><p>Разговаривайте с коллегами и наблюдайте за тем, как меняется их поведение.</p></div>
-<div class="feature"><strong>[03] ПРОСТРАНСТВО</strong><p>Возвращайтесь в знакомые места и замечайте, что некоторые вещи больше не совпадают с памятью.</p></div>
-<div class="feature"><strong>[04] ПРАВДА</strong><p>Собирайте разрозненные детали и решайте, какой версии происходящего вообще можно верить.</p></div>
-</div>
-</div></section>
-
-<section id="media"><div class="wrap">
-<div class="eyebrow">/MEDIA / ACCESS: PARTIAL</div>
-<h2>Файлы повреждены?</h2>
-<p class="lead">Некоторые изображения недоступны. Возможно, это временная ошибка.</p>
-
-<div class="carousel">
-  <div class="carousel-top">
-    <span>ARCHIVE_DUMP // FOLDER: /IMAGES</span>
-    <span class="carousel-counter" id="slideCounter">[ FILE 01 / 08 ]</span>
-  </div>
-  <div class="carousel-viewport">
-    <button class="carousel-btn prev" id="prevSlide" aria-label="Предыдущий скриншот">&lt;</button>
-    <div class="carousel-track" id="carouselTrack">
-      <div class="carousel-slide"><img src="images/1.png" alt="Скриншот 1"></div>
-      <div class="carousel-slide"><img src="images/2.png" alt="Скриншот 2"></div>
-      <div class="carousel-slide"><img src="images/3.png" alt="Скриншот 3"></div>
-      <div class="carousel-slide"><img src="images/4.png" alt="Скриншот 4"></div>
-      <div class="carousel-slide"><img src="images/5.png" alt="Скриншот 5"></div>
-      <div class="carousel-slide"><img src="images/6.png" alt="Скриншот 6"></div>
-      <div class="carousel-slide"><img src="images/7.png" alt="Скриншот 7"></div>
-      <div class="carousel-slide"><img src="images/8.png" alt="Скриншот 8"></div>
+  <header>
+    <div class="wrap topbar">
+      <div class="brand">B2TW.ONLINE // <span id="clock">00:00:00</span></div>
+      <nav>
+        <a href="#game">[ИГРА]</a>
+        <a href="#errors">[ОШИБКИ]</a>
+        <a href="#history">[ИСТОРИЯ]</a>
+        <a href="#files">[ФАЙЛЫ]</a>
+      </nav>
+      <div class="status-online">● SYSTEM ONLINE</div>
     </div>
-    <button class="carousel-btn next" id="nextSlide" aria-label="Следующий скриншот">&gt;</button>
-  </div>
-  <div class="carousel-bottom">
-    <div class="carousel-dots" id="carouselDots"></div>
-    <div class="carousel-hint">USE [&lt;] [&gt;] OR ARROW KEYS</div>
-  </div>
-</div>
+  </header>
 
-</div></section>
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <div class="warning">WARNING // НЕ ДОВЕРЯЙТЕ ЭТОМУ САЙТУ</div>
+        <h1>BactToThisWorld</h1>
+        <p class="subtitle">Линейный психологический хоррор от первого лица. Вы пришли на работу. По крайней мере, так система утверждает.</p>
 
-<section id="dev"><div class="wrap">
-<div class="eyebrow">BUILD_2026 / UNKNOWN</div>
-<h2>Игра находится в разработке.</h2>
-<p class="lead">Персонажи, окружение, интерактивные системы и сюжет создаются постепенно.</p>
-<div class="devline">
-BUILD STATUS: <span style="color:#718374">RUNNING</span><br>
-PROJECT: BACTTOTHISWORLD<br>
-ENGINE: UNITY<br>
-WARNING COUNT: <span style="color:#914247">████████████████ 17</span>
-<div class="bar"><span></span></div>
-</div>
-</div></section>
+        <div class="terminal">
+          <span class="green">C:\B2TW&gt;</span> run_game.exe<br>
+          <span class="white">Loading environment...</span> <span class="green">OK</span><br>
+          <span class="white">Loading employees...</span> <span class="red">ERROR</span><br>
+          <span class="white">Loading memory...</span> <span class="red">ACCESS DENIED</span><br>
+          <span class="white">Loading reality...</span> <span class="red">NOT FOUND</span><br>
+          <span class="green">C:\B2TW&gt;</span> <span class="white">_</span>
+        </div>
 
-<section class="cta"><div class="wrap">
-<div class="eyebrow">FINAL_MESSAGE.TXT</div>
-<h2>Ты уверен, что пришёл сюда впервые?</h2>
-<p>Если сайт снова откроется сам — не закрывай его сразу. Возможно, он пытается тебе что-то показать.</p>
-<a class="btn danger" href="#top">ПЕРЕЗАПУСТИТЬ</a>
-</div></section>
-</main>
+        <div class="cta-panel">
+          <div class="cta-label">&gt;&gt; BUILD ДОСТУПЕН ДЛЯ ЗАГРУЗКИ НА ITCH.IO</div>
+          <div class="buttons">
+            <a class="btn download-primary" href="https://numpad101.itch.io/b2tw-office" target="_blank" rel="noopener noreferrer">
+              ⬇ СКАЧАТЬ ИГРУ (ITCH.IO)
+            </a>
+            <a class="btn danger" href="#game">ОТКРЫТЬ ФАЙЛ</a>
+            <a class="btn" href="#files">ПОСМОТРЕТЬ СКРИНШОТЫ</a>
+          </div>
+        </div>
 
-<footer><div class="wrap foot">
-<div class="footerline">B2TW.ONLINE // BactToThisWorld // © 2026</div>
-<div class="footerline">SYSTEM STATUS: <span style="color:#647466">STABLE*</span></div>
-<div class="footerline">Все совпадения с реальными местами, личностями и фактами случайны. Данный текст не рекомендуется к прочтению лицам младше 18 лет.</div>
-</div></footer>
+        <div class="session-meta">
+          <span>file://B2TW_ONLINE/index.html // session_id: UNKNOWN</span>
+          <span class="red">DON'T LOOK BEHIND YOU</span>
+        </div>
+      </div>
+    </section>
 
-<script>
-function tick(){
- const d=new Date();
- document.getElementById("clock").textContent=d.toLocaleTimeString("ru-RU",{hour12:false});
-}
-tick();setInterval(tick,1000);
+    <section id="game">
+      <div class="wrap">
+        <div class="tag">FILE_001 / GAME.EXE</div>
+        <h2>Сначала это просто работа.</h2>
+        <div class="grid-2">
+          <div class="story">
+            <p>BactToThisWorld — психологический хоррор, в котором обычная офисная рутина постепенно превращается в нечто, чему невозможно дать нормальное объяснение.</p>
+            <p>Вы играете за Анастасию — сотрудницу офиса МЧС. Новый день, новая должность, документы, компьютер, коллеги и обычные поручения.</p>
+            <p>Сначала всё работает именно так, как должно. Затем появляются мелкие несоответствия. Люди знают то, чего знать не должны. Знакомые помещения становятся другими. Некоторые воспоминания начинают противоречить друг другу.</p>
+            <p>И чем дальше вы пытаетесь разобраться, тем сильнее возникает вопрос: <strong class="white">а действительно ли проблема находится в этом здании?</strong></p>
+            <div class="error-box">
+              ERROR: невозможно определить, какая версия воспоминаний является исходной.
+            </div>
+          </div>
 
-(function(){
- const track=document.getElementById("carouselTrack");
- const slides=track.querySelectorAll(".carousel-slide");
- const counter=document.getElementById("slideCounter");
- const dotsWrap=document.getElementById("carouselDots");
- const prevBtn=document.getElementById("prevSlide");
- const nextBtn=document.getElementById("nextSlide");
- let idx=0;
- const total=slides.length;
+          <aside class="sys-card">
+            <div class="tag">SYSTEM MESSAGE</div>
+            <div><span class="text-dim">EMPLOYEE:</span> <span class="white">ANASTASIA</span></div>
+            <div><span class="text-dim">STATUS:</span> <span class="green">ACTIVE</span></div>
+            <div><span class="text-dim">LAST SEEN:</span> <span class="red">UNKNOWN</span></div>
+            <div><span class="text-dim">DATA:</span> <span class="red">CORRUPTED_DATA</span></div>
+          </aside>
+        </div>
+      </div>
+    </section>
 
- slides.forEach((_,i)=>{
-  const b=document.createElement("button");
-  b.className="carousel-dot"+(i===0?" active":"");
-  b.setAttribute("aria-label","Кадр "+(i+1));
-  b.onclick=()=>show(i);
-  dotsWrap.appendChild(b);
- });
+    <section id="errors">
+      <div class="wrap">
+        <div class="tag">SYSTEM_LOG // ERRORS</div>
+        <h2>Особенности, которые лучше не проверять.</h2>
+        <div class="cards-3">
+          <div class="card">
+            <div class="code">ERR_01</div>
+            <h3>Психологический хоррор</h3>
+            <p>Страх появляется из сомнения. Игра постоянно заставляет задаваться вопросом, можно ли доверять увиденному.</p>
+          </div>
+          <div class="card">
+            <div class="code">ERR_02</div>
+            <h3>Интерактивное окружение</h3>
+            <p>Компьютеры, документы, двери, шкафы и обычные предметы становятся частью истории.</p>
+          </div>
+          <div class="card">
+            <div class="code">ERR_03</div>
+            <h3>Линейная история</h3>
+            <p>Все события связаны одной последовательной историей, которая постепенно раскрывает происходящее.</p>
+          </div>
+          <div class="card">
+            <div class="code">ERR_04</div>
+            <h3>Привычное место</h3>
+            <p>Офис выглядит знакомо. Именно поэтому любое изменение в нём становится заметным.</p>
+          </div>
+          <div class="card">
+            <div class="code">ERR_05</div>
+            <h3>Первое лицо</h3>
+            <p>Никакого безопасного взгляда со стороны. Вы находитесь внутри происходящего.</p>
+          </div>
+          <div class="card">
+            <div class="code">ERR_06</div>
+            <h3>Мир ломается</h3>
+            <p>Звуки, пространство, документы и персонажи постепенно перестают работать по привычным правилам.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
- const dots=dotsWrap.querySelectorAll(".carousel-dot");
+    <section id="history">
+      <div class="wrap">
+        <div class="tag">MEMORY.DAT / DAMAGED</div>
+        <h2>Один офис. Несколько версий реальности.</h2>
+        <p style="margin-bottom: 24px;">История начинается с самых обычных задач и постепенно превращает знакомое пространство в источник постоянного недоверия.</p>
+        <div class="cards-2">
+          <div class="card">
+            <h3><span class="green">[01]</span> РАБОТА</h3>
+            <p>Работайте за компьютером, оформляйте документы, ищите папки и выполняйте поручения.</p>
+          </div>
+          <div class="card">
+            <h3><span class="green">[02]</span> ЛЮДИ</h3>
+            <p>Разговаривайте с коллегами и наблюдайте за тем, как меняется их поведение.</p>
+          </div>
+          <div class="card">
+            <h3><span class="green">[03]</span> ПРОСТРАНСТВО</h3>
+            <p>Возвращайтесь в знакомые места и замечайте, что некоторые вещи больше не совпадают с памятью.</p>
+          </div>
+          <div class="card">
+            <h3><span class="green">[04]</span> ПРАВДА</h3>
+            <p>Собирайте разрозненные детали и решайте, какой версии происходящего вообще можно верить.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
- function show(n){
-  idx=(n+total)%total;
-  track.style.transform="translateX(-"+(idx*100)+"%)";
-  counter.textContent="[ FILE 0"+(idx+1)+" / 0"+total+" ]";
-  dots.forEach((d,i)=>d.classList.toggle("active",i===idx));
- }
+    <section id="files">
+      <div class="wrap">
+        <div class="tag">/MEDIA / ACCESS: PARTIAL</div>
+        <h2>Файлы повреждены?</h2>
+        <p style="margin-bottom: 20px;">Некоторые изображения недоступны. Возможно, это временная ошибка.</p>
 
- prevBtn.onclick=()=>show(idx-1);
- nextBtn.onclick=()=>show(idx+1);
+        <div class="carousel-box">
+          <div class="carousel-head">
+            <span>ARCHIVE_DUMP // FOLDER: /IMAGES</span>
+            <span id="slide-counter">[ FILE 01 / 08 ]</span>
+          </div>
 
- document.addEventListener("keydown",e=>{
-  if(e.key==="ArrowLeft")show(idx-1);
-  if(e.key==="ArrowRight")show(idx+1);
- });
-})();
-</script>
+          <div class="carousel-stage">
+            <img src="images/1.png" alt="Скриншот 1" class="active">
+            <img src="images/2.png" alt="Скриншот 2">
+            <img src="images/3.png" alt="Скриншот 3">
+            <img src="images/4.png" alt="Скриншот 4">
+            <img src="images/5.png" alt="Скриншот 5">
+            <img src="images/6.png" alt="Скриншот 6">
+            <img src="images/7.png" alt="Скриншот 7">
+            <img src="images/8.png" alt="Скриншот 8">
+          </div>
+
+          <div class="carousel-controls">
+            <button class="nav-btn" id="prev-btn">&lt;</button>
+            <span style="font-size: 0.78rem; color: var(--text-dim);">USE [&lt;] [&gt;] OR ARROW KEYS</span>
+            <button class="nav-btn" id="next-btn">&gt;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="tag">BUILD_2026 / UNKNOWN</div>
+        <h2>Игра находится в разработке.</h2>
+        <p style="margin-bottom: 20px;">Персонажи, окружение, интерактивные системы и сюжет создаются постепенно.</p>
+        <div class="sys-card" style="max-width: 480px;">
+          <div>BUILD STATUS: <span class="green">RUNNING</span></div>
+          <div>PROJECT: <span class="white">BACTTOTHISWORLD</span></div>
+          <div>ENGINE: <span class="white">UNITY</span></div>
+          <div>WARNING COUNT: <span class="red">████████████████ 17</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="tag">FINAL_MESSAGE.TXT</div>
+        <h2>Ты уверен, что пришёл сюда впервые?</h2>
+        <p style="margin-bottom: 24px;">Если сайт снова откроется сам — не закрывай его сразу. Возможно, он пытается тебе что-то показать.</p>
+        <div class="buttons">
+          <a class="btn download-primary" href="https://numpad101.itch.io/b2tw-office" target="_blank" rel="noopener noreferrer">
+            ⬇ СКАЧАТЬ ИГРУ (ITCH.IO)
+          </a>
+          <a class="btn" href="#top">ПЕРЕЗАПУСТИТЬ</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-row">
+        <span>B2TW.ONLINE // BactToThisWorld // © 2026</span>
+        <span class="green">SYSTEM STATUS: STABLE*</span>
+      </div>
+      <p>Все совпадения с реальными местами, личностями и фактами случайны. Данный текст не рекомендуется к прочтению лицам младше 18 лет.</p>
+    </div>
+  </footer>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('clock').textContent = now.toTimeString().split(' ')[0];
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    const slides = document.querySelectorAll('.carousel-stage img');
+    const counter = document.getElementById('slide-counter');
+    let current = 0;
+
+    function showSlide(index) {
+      slides[current].classList.remove('active');
+      current = (index + slides.length) % slides.length;
+      slides[current].classList.add('active');
+      const num = String(current + 1).padStart(2, '0');
+      counter.textContent = `[ FILE ${num} / 08 ]`;
+    }
+
+    document.getElementById('prev-btn').addEventListener('click', () => showSlide(current - 1));
+    document.getElementById('next-btn').addEventListener('click', () => showSlide(current + 1));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') showSlide(current - 1);
+      if (e.key === 'ArrowRight') showSlide(current + 1);
+    });
+  </script>
 </body>
 </html>
